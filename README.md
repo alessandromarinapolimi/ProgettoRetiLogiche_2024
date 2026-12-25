@@ -1,4 +1,4 @@
-# ProgettoRetiLogiche_2024 - Fixed-Point Sine Calculator
+# ProgettoRetiLogiche_2024: fixed-point sine calculator
 
 ![language](https://img.shields.io/badge/language-VHDL-4B0082?style=flat-square)
 ![Politecnico di Milano](https://img.shields.io/badge/Politecnico%20di%20Milano-Reti%20Logiche-lightgrey?style=flat-square)
@@ -77,18 +77,9 @@ The output is a 10-bit signed fixed-point value with 2 integer bits and 8 fracti
 | 181-270     | `sin(a) = -sin(a-180)` |
 | 271-359     | `sin(a) = -sin(360-a)` |
 
-## Repository layout
+## How to run
 
-| Path            | Content                                  |
-|-----------------|------------------------------------------|
-| `src/`          | Synthesizable VHDL sources               |
-| `sim/`          | Testbenches (`sim/waves/` holds saved waveform configs) |
-| `constraints/`  | Vivado constraints (`.xdc`)              |
-| `scripts/`      | Vivado Tcl scripts (project, flow, simulation) |
-| `reports/`      | Timing, power and utilization reports    |
-| `Makefile`      | Simulation with GHDL                     |
-
-The sources in `src/` are plain VHDL (they also analyze as VHDL-93) with no vendor primitives.
+The sources in `src/` are plain VHDL (they also analyse as VHDL-93) with no vendor primitives.
 The testbenches need VHDL-2008. The top level is `SINE_CALCULATOR` and the main testbench is
 `TB_SINE`. Compile order, if you do it by hand:
 `FA, RCA, SUB, COMPARATOR, INTERPOLATOR, ANGLE_SINE_MAPPER, SINE_CALCULATOR`.
@@ -107,7 +98,7 @@ simulator exits with an error.
 
 ### Vivado
 
-```
+```shell
 vivado -mode batch -source scripts/vivado_create_project.tcl
 ```
 
@@ -117,12 +108,12 @@ time is set to `-all`, so behavioural simulation runs until the testbench finish
 
 Two more scripts regenerate the results; both create the project if it is missing:
 
-```
+```shell
 vivado -mode batch -source scripts/vivado_run_flow.tcl
 vivado -mode batch -source scripts/vivado_simulate.tcl -tclargs TB_SINE
 ```
 
-The first runs synthesis and implementation and writes utilization, timing, power and DRC
+The first runs synthesis and implementation and writes utilisation, timing, power and DRC
 reports to `reports/`. The second simulates the given testbench and saves its waveform layout to
 `sim/waves/<TB>.wcfg`; `TB_SINE.wcfg` is loaded automatically when the project is created.
 
@@ -136,11 +127,22 @@ has no pin assignments because the project is not tied to a board. Add `PACKAGE_
 
 ### GHDL (or any other simulator)
 
-```
+```shell
 make                # runs all six testbenches
 make sim-TB_SINE
 make clean
 ```
 
-Waveforms are written to `build/*.ghw`. For ModelSim/Questa, analyze the same files in the order
+Waveforms are written to `build/*.ghw`. For ModelSim/Questa, analyse the same files in the order
 above with VHDL-2008 enabled, then simulate `TB_SINE`.
+
+## Repository layout
+
+| Path           | Content                                                  |
+| -------------- | -------------------------------------------------------- |
+| `src/`         | Synthesisable VHDL sources                               |
+| `sim/`         | Testbenches, with saved waveform layouts in `sim/waves/` |
+| `constraints/` | Vivado constraints (`.xdc`)                              |
+| `scripts/`     | Vivado Tcl scripts for project, flow and simulation      |
+| `reports/`     | Timing, power and utilisation reports                    |
+| `Makefile`     | Simulation with GHDL                                     |
